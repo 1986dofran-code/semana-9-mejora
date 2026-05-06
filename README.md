@@ -26,6 +26,20 @@ Tambien deberas activar un error controlado y corregirlo siguiendo una ruta de d
 
 ---
 
+## Entrega rapida
+
+Si ya tienes el proyecto funcionando, esta es la ruta corta para cerrar la entrega:
+
+1. Abre el proyecto con Live Server.
+2. Toma las capturas del 01 al 15 siguiendo la guia de abajo.
+3. Guarda todas las imagenes en la carpeta `evidencias/`.
+4. Verifica que el commit y el push a GitHub quedaron correctos.
+5. Comparte el enlace del repositorio en tu entrega.
+
+La guia detallada sigue abajo por si necesitas revisar cada paso con calma.
+
+---
+
 ## Guia paso a paso con pantallazos
 
 Usa esta secuencia para hacer la entrega con evidencias ordenadas.
