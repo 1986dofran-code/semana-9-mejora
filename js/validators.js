@@ -1,3 +1,26 @@
+const TYPE_UNIT_RULES = {
+  leche: {
+    unit: "litros",
+    message: "La producción de leche debe registrarse en litros."
+  },
+  maiz: {
+    unit: "kilos",
+    message: "La cosecha de maíz debe registrarse en kilos."
+  },
+  gasto: {
+    unit: "pesos",
+    message: "Los gastos deben registrarse en pesos."
+  },
+  inventario: {
+    unit: "unidades",
+    message: "El inventario debe registrarse en unidades."
+  },
+  mantenimiento: {
+    unit: "horas",
+    message: "El mantenimiento debe registrarse en horas."
+  }
+};
+
 function normalizeText(value) {
   return String(value || "").trim();
 }
@@ -6,7 +29,14 @@ function isFutureDate(dateValue) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const selectedDate = new Date(`${dateValue}T00:00:00`);
+  if (Number.isNaN(selectedDate.getTime())) return false;
   return selectedDate > today;
+}
+
+function isValidDateValue(dateValue) {
+  if (!dateValue) return false;
+  const selectedDate = new Date(`${dateValue}T00:00:00`);
+  return !Number.isNaN(selectedDate.getTime());
 }
 
 function validateActivity(formData) {
@@ -18,8 +48,14 @@ function validateActivity(formData) {
   const responsible = normalizeText(formData.responsible);
   const note = normalizeText(formData.note);
   const quantity = Number(formData.quantity);
+  const allowedTypes = Object.keys(TYPE_LABELS);
+  const allowedUnits = ["litros", "kilos", "pesos", "unidades", "horas"];
 
-  if (!type) errors.activityType = "Seleccione un tipo de actividad.";
+  if (!type) {
+    errors.activityType = "Seleccione un tipo de actividad.";
+  } else if (!allowedTypes.includes(type)) {
+    errors.activityType = "Seleccione un tipo de actividad válida.";
+  }
   if (name.length < 3) errors.activityName = "Escriba un nombre de mínimo 3 caracteres.";
 
   // Reto docente opcional: antes de entregar, pida al estudiante probar cantidad 0.
@@ -28,22 +64,25 @@ function validateActivity(formData) {
     errors.activityQuantity = "La cantidad debe ser un número mayor que cero.";
   }
 
-  if (!unit) errors.activityUnit = "Seleccione una unidad.";
-  if (!date) errors.activityDate = "Seleccione una fecha.";
-  if (date && isFutureDate(date)) errors.activityDate = "La fecha no puede ser futura.";
+  if (!unit) {
+    errors.activityUnit = "Seleccione una unidad.";
+  } else if (!allowedUnits.includes(unit)) {
+    errors.activityUnit = "Seleccione una unidad válida.";
+  }
+
+  if (!date) {
+    errors.activityDate = "Seleccione una fecha.";
+  } else if (!isValidDateValue(date)) {
+    errors.activityDate = "La fecha no es válida.";
+  } else if (isFutureDate(date)) {
+    errors.activityDate = "La fecha no puede ser futura.";
+  }
   if (responsible.length < 3) errors.activityResponsible = "El responsable debe tener mínimo 3 caracteres.";
   if (note.length > 160) errors.activityNote = "La observación no puede superar 160 caracteres.";
 
-  if (type === "gasto" && unit && unit !== "pesos") {
-    errors.activityUnit = "Los gastos deben registrarse en pesos.";
-  }
-
-  if (type === "leche" && unit && unit !== "litros") {
-    errors.activityUnit = "La producción de leche debe registrarse en litros.";
-  }
-
-  if (type === "maiz" && unit && unit !== "kilos") {
-    errors.activityUnit = "La cosecha de maíz debe registrarse en kilos.";
+  const unitRule = TYPE_UNIT_RULES[type];
+  if (unitRule && unit && unit !== unitRule.unit) {
+    errors.activityUnit = unitRule.message;
   }
 
   return {

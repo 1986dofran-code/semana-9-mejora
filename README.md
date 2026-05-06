@@ -26,6 +26,43 @@ Tambien deberas activar un error controlado y corregirlo siguiendo una ruta de d
 
 ---
 
+## Guia paso a paso con pantallazos
+
+Usa esta secuencia para hacer la entrega con evidencias ordenadas.
+
+Tip: en Windows puedes tomar cada captura con `Win + Shift + S` y guardarla en la carpeta `evidencias/`.
+
+| Paso | Que hacer | Pantallazo sugerido |
+|---|---|---|
+| 1 | Abrir el proyecto en VS Code | `evidencias/01-vscode-abierto.png` |
+| 2 | Ejecutar `index.html` con Live Server | `evidencias/02-live-server.png` |
+| 3 | Ver la pagina principal cargada | `evidencias/03-pagina-inicial.png` |
+| 4 | Abrir DevTools con `F12` | `evidencias/04-devtools-abiertas.png` |
+| 5 | Entrar a la pestaña `Console` | `evidencias/05-console.png` |
+| 6 | Cargar datos de prueba | `evidencias/06-datos-prueba.png` |
+| 7 | Buscar por nombre y filtrar por tipo | `evidencias/07-filtro-busqueda.png` |
+| 8 | Ver los datos en consola con `console.table()` | `evidencias/08-console-table.png` |
+| 9 | Registrar una actividad valida | `evidencias/09-formulario-valido.png` |
+| 10 | Probar una validacion incorrecta | `evidencias/10-validacion-error.png` |
+| 11 | Revisar `Elements` o `Inspector` | `evidencias/11-inspector.png` |
+| 12 | Usar `Sources` y un breakpoint | `evidencias/12-debugger.png` |
+| 13 | Activar el error controlado | `evidencias/13-error-controlado.png` |
+| 14 | Revisar `Application > Local Storage` | `evidencias/14-localstorage.png` |
+| 15 | Mostrar la mejora aplicada al proyecto | `evidencias/15-mejora-final.png` |
+
+Si quieres ir mas rapido, sigue este orden de trabajo:
+
+1. Abre el proyecto.
+2. Ejecuta Live Server.
+3. Toma la captura de la pagina inicial.
+4. Haz las pruebas de consola.
+5. Haz las pruebas del formulario.
+6. Entra al inspector y al depurador.
+7. Corrige el error controlado.
+8. Toma la captura final de la mejora.
+
+---
+
 ## 3. Estructura del proyecto
 
 ```txt
@@ -326,18 +363,27 @@ Cambia un texto, ayuda, mensaje o instruccion para que el sistema sea mas claro 
 
 ## 15. Evidencias que debes guardar
 
-Guarda tus capturas dentro de la carpeta `evidencias/`.
-
-Capturas sugeridas:
+Guarda tus capturas dentro de la carpeta `evidencias/` usando este mismo orden:
 
 ```txt
-captura-01-pagina-funcionando.png
-captura-02-consola.png
-captura-03-inspector.png
-captura-04-debugger.png
-captura-05-localstorage.png
-captura-06-github.png
+01-vscode-abierto.png
+02-live-server.png
+03-pagina-inicial.png
+04-devtools-abiertas.png
+05-console.png
+06-datos-prueba.png
+07-filtro-busqueda.png
+08-console-table.png
+09-formulario-valido.png
+10-validacion-error.png
+11-inspector.png
+12-debugger.png
+13-error-controlado.png
+14-localstorage.png
+15-mejora-final.png
 ```
+
+Si necesitas una evidencia para GitHub o Moodle, agrega una captura extra del repositorio publicado al final.
 
 ---
 

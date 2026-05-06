@@ -73,7 +73,7 @@
           <div class="form-grid">
             <label>
               Tipo de actividad
-              <select id="activityType" name="type">
+              <select id="activityType" name="type" required>
                 <option value="">Seleccione...</option>
                 <option value="leche">Producción de leche</option>
                 <option value="maiz">Cosecha de maíz</option>
@@ -86,19 +86,19 @@
 
             <label>
               Nombre de la actividad
-              <input id="activityName" name="name" type="text" placeholder="Ej: Ordeño de la mañana" />
+              <input id="activityName" name="name" type="text" placeholder="Ej: Ordeño de la mañana" required maxlength="80" />
               <small class="field-error" data-error-for="activityName"></small>
             </label>
 
             <label>
               Cantidad
-              <input id="activityQuantity" name="quantity" type="number" placeholder="Ej: 35" />
+              <input id="activityQuantity" name="quantity" type="number" placeholder="Ej: 35" required min="0.01" step="0.01" inputmode="decimal" />
               <small class="field-error" data-error-for="activityQuantity"></small>
             </label>
 
             <label>
               Unidad
-              <select id="activityUnit" name="unit">
+              <select id="activityUnit" name="unit" required>
                 <option value="">Seleccione...</option>
                 <option value="litros">Litros</option>
                 <option value="kilos">Kilos</option>
@@ -111,13 +111,13 @@
 
             <label>
               Fecha
-              <input id="activityDate" name="date" type="date" />
+              <input id="activityDate" name="date" type="date" required />
               <small class="field-error" data-error-for="activityDate"></small>
             </label>
 
             <label>
               Responsable
-              <input id="activityResponsible" name="responsible" type="text" placeholder="Ej: Laura" />
+              <input id="activityResponsible" name="responsible" type="text" placeholder="Ej: Laura" required maxlength="50" />
               <small class="field-error" data-error-for="activityResponsible"></small>
             </label>
           </div>

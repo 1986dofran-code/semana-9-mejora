@@ -20,6 +20,7 @@ function handleSubmit(event) {
 
   if (!result.isValid) {
     showErrors(result.errors);
+    focusFirstError(result.errors);
     setSystemStatus("warning", "Validación pendiente", "Corrige los campos marcados en el formulario.");
     return;
   }
@@ -43,6 +44,8 @@ function handleTableClick(event) {
 
 function bindEvents() {
   elements.form.addEventListener("submit", handleSubmit);
+  elements.form.addEventListener("input", handleFieldEdit);
+  elements.form.addEventListener("change", handleFieldEdit);
   document.querySelector("#btnResetForm").addEventListener("click", resetForm);
   elements.tableBody.addEventListener("click", handleTableClick);
   elements.searchInput.addEventListener("input", renderTable);
@@ -78,6 +81,7 @@ function bindEvents() {
 }
 
 function init() {
+  initFormConstraints();
   bindEvents();
   renderApp();
   console.info(`${APP_CONFIG.appName} v${APP_CONFIG.version} iniciado correctamente.`);
